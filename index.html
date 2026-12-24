@@ -1397,6 +1397,10 @@
           <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#7E8A6E]"></span>自動備份開啟</span>
           <span id="idle-timer-label" class="tabular-nums text-[10px]">15:00</span>
         </div>
+        <button type="button" onclick="openDataSecurityModal()" title="資料安全與免責說明"
+          class="nav-btn no-print print:hidden w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11.5px] text-[#767168] hover:bg-[#E7E1D6] hover:text-[#3A4A2E] transition">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0 text-[#6F7B60]"></i><span class="nav-text truncate">資料安全與免責說明</span>
+        </button>
         <button type="button" onclick="lockApp('已返回登入頁')" title="返回登入頁"
           class="nav-btn w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs text-[#767168] hover:bg-[#F7ECEA] hover:text-[#A35249]">
           <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i><span class="nav-text">返回登入頁</span>
@@ -1407,9 +1411,50 @@
     <!-- Main Viewport -->
     <div class="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
       <div id="workspace-root" class="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden"></div>
-      <footer id="data-security-footer" class="no-print print:hidden shrink-0 px-4 sm:px-6 py-1.5 bg-[#FAF8F4]/90 border-t border-[#E6E0D5] text-[10.5px] leading-snug text-[#8A847A] text-center">
-        資料安全聲明：本系統為既有 Google Sheets 之輔助操作介面，前端原始碼不寫死或留存任何員工個資、薪資與營運數據，須經權限驗證後始即時同步讀取；所有資料正本皆完整保存於原有雲端試算表中，停用本介面不影響原始檔案。
-      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: 資料安全與免責說明 ==================== -->
+  <div id="data-security-modal" class="hidden no-print print:hidden fixed inset-0 z-[90] bg-[#2B2A27]/45 backdrop-blur-[2px] flex items-center justify-center p-4" onclick="if(event.target===this) closeDataSecurityModal()">
+    <div class="w-full max-w-lg rounded-2xl bg-[#FAF8F4] border border-[#DDD6CB] shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#F2EFE8] border-b border-[#DDD6CB] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-lg bg-[#E9EDE3] text-[#536045] flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-sm font-semibold text-[#2B2A27] truncate">資料安全與免責說明</h3>
+            <p class="text-[11px] text-[#767168] truncate">小羊工作基地・資料架構與權限隔離聲明</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeDataSecurityModal()" aria-label="關閉視窗" class="p-1.5 rounded-lg text-[#767168] hover:bg-[#E5DFD4] hover:text-[#2B2A27] transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs leading-relaxed text-[#44403C]">
+        <div class="p-3.5 rounded-xl bg-white border border-[#E5E0D7] space-y-2">
+          <div class="flex items-start gap-2.5">
+            <span class="mt-0.5 w-4 h-4 rounded-full bg-[#E9EDE3] text-[#536045] text-[10px] font-bold flex items-center justify-center shrink-0">1</span>
+            <p><strong class="text-[#2B2A27]">既有試算表輔助介面：</strong>本系統為既有 Google Sheets 之輔助操作介面，用於提升日常帳務、排班、叫貨與出勤作業效率。</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="mt-0.5 w-4 h-4 rounded-full bg-[#E9EDE3] text-[#536045] text-[10px] font-bold flex items-center justify-center shrink-0">2</span>
+            <p><strong class="text-[#2B2A27]">前端零留存機密：</strong>前端原始碼不寫死、不內嵌、亦不留存任何員工個資、薪資明細或營運數據。</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="mt-0.5 w-4 h-4 rounded-full bg-[#E9EDE3] text-[#536045] text-[10px] font-bold flex items-center justify-center shrink-0">3</span>
+            <p><strong class="text-[#2B2A27]">權限驗證即時同步：</strong>所有真實資料皆須經由後端角色密碼與權限驗證通過後，始依對應權限範圍即時同步讀取。</p>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="mt-0.5 w-4 h-4 rounded-full bg-[#E9EDE3] text-[#536045] text-[10px] font-bold flex items-center justify-center shrink-0">4</span>
+            <p><strong class="text-[#2B2A27]">資料正本獨立保存：</strong>所有資料正本皆完整保留於原有雲端 Google Sheets 試算表內，停用或移除本介面完全不影響原始檔案與公式。</p>
+          </div>
+        </div>
+        <p class="text-[11px] text-[#847D73] px-1">提示：如需隨時查詢本聲明，亦可直接於右下角客服羊輸入「免責說明」或「資料安全」即時檢視。</p>
+      </div>
+      <div class="px-5 py-3 bg-[#F6F3ED] border-t border-[#E5E0D7] flex justify-end">
+        <button type="button" onclick="closeDataSecurityModal()" class="px-4 py-1.5 rounded-lg bg-[#536045] hover:bg-[#424D36] text-white text-xs font-medium transition">我瞭解了</button>
+      </div>
     </div>
   </div>
 
@@ -1749,7 +1794,8 @@
         if (Array.isArray(modules.financeSheets.auditGroups)) {
           const prevVerifiedKeys = new Set();
           (state.data.auditGroups || []).forEach(oldG => {
-            if (oldG && oldG.status === '已核對' && !oldG.userToggledPending) {
+            // 僅保留使用者於前端明確點擊核對（userVerified === true）之項目，避免舊快取誤判蓋過雲端嚴格判定
+            if (oldG && oldG.status === '已核對' && oldG.userVerified === true && !oldG.userToggledPending) {
               const nmClean = String(oldG.banquetName || '').replace(/\s+/g, '');
               const k1 = `${oldG.date}|${oldG.sheetKey || ''}|${nmClean}`;
               const k2 = `${oldG.date}|${nmClean}`;
@@ -1765,14 +1811,11 @@
             const k2 = `${g.date}|${nmClean}`;
             const k3 = g.rowId ? `${g.date}|${g.sheetKey || ''}|${String(g.rowId).trim().toUpperCase()}` : '';
             if (g.status !== '已核對' && (prevVerifiedKeys.has(k1) || prevVerifiedKeys.has(k2) || (k3 && prevVerifiedKeys.has(k3)))) {
-              return { ...g, status: '已核對', userVerified: true };
+              return { ...g, status: '已核對', verified: true, userVerified: true };
             }
             return g;
           });
-          if (state.data.auditGroups.length > 0 && !state.data.auditGroups.some(g => g.date === state.selectedCalendarDate)) {
-            const latestAudit = state.data.auditGroups.map(g => g.date).filter(Boolean).sort().pop();
-            if (latestAudit) state.selectedCalendarDate = latestAudit;
-          }
+          syncDailyCalendarToLatestIfAuto();
           changed = true;
         }
       }
@@ -1785,18 +1828,33 @@
         }
       }
       if (modules.sunflower && modules.sunflower.sunflower) {
-        state.data.sunflower = modules.sunflower.sunflower;
+        const normSfDate = (d) => {
+          const s = String(d || '').trim();
+          const m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+          if (m) return `${m[1]}-${String(parseInt(m[2], 10)).padStart(2, '0')}-${String(parseInt(m[3], 10)).padStart(2, '0')}`;
+          return s;
+        };
+        const rawSf = modules.sunflower.sunflower;
+        const normSfRecs = Array.isArray(rawSf.records)
+          ? rawSf.records.filter(Boolean).map(r => ({ ...r, date: normSfDate(r.date) }))
+          : [];
+        state.data.sunflower = { ...rawSf, records: normSfRecs };
         if (modules.sunflower.sfVendorSent) state.data.sfVendorSent = modules.sunflower.sfVendorSent;
         if (modules.sunflower.sfEvidence) state.data.sfEvidence = modules.sunflower.sfEvidence;
-        const sfRecs = Array.isArray(state.data.sunflower.records) ? state.data.sunflower.records : [];
-        if (sfRecs.length > 0 && !sfRecs.some(r => r && r.date === state.sfLogDate)) {
-          const latestSfDate = sfRecs.map(r => r && r.date).filter(Boolean).sort().pop();
+        if (normSfRecs.length > 0 && !normSfRecs.some(r => r && r.date === state.sfLogDate)) {
+          const latestSfDate = normSfRecs.map(r => r && r.date).filter(Boolean).sort().pop();
           if (latestSfDate) state.sfLogDate = latestSfDate;
         }
         changed = true;
       }
       if (modules.roster && Array.isArray(modules.roster.staff)) {
-        state.data.roster = modules.roster; changed = true;
+        state.data.roster = modules.roster;
+        state.data.upcomingRosters = Array.isArray(modules.roster.upcomingRosters) ? modules.roster.upcomingRosters : [];
+        if (state.activeRosterSheetName) {
+          const validSheets = new Set([modules.roster.sheetName, ...state.data.upcomingRosters.map(r => r && r.sheetName)].filter(Boolean));
+          if (!validSheets.has(state.activeRosterSheetName)) state.activeRosterSheetName = '';
+        }
+        changed = true;
       }
       if (modules.roster_history && Array.isArray(modules.roster_history.history)) {
         state.data.rosterHistory = modules.roster_history.history; changed = true;
@@ -1818,8 +1876,43 @@
           changed = true;
         }
       }
+      const incomingSigninAtt = (modules.pt_signin && Array.isArray(modules.pt_signin.recentAttendance)) ? modules.pt_signin.recentAttendance : null;
+      const incomingStatsAtt = (modules.pt_stats && Array.isArray(modules.pt_stats.recentAttendance)) ? modules.pt_stats.recentAttendance : null;
+      if (incomingSigninAtt || incomingStatsAtt) {
+        const mergeAttMap = new Map();
+        const normAttKey = (item) => {
+          if (!item || !item.date || !item.name) return '';
+          const d = String(item.date).trim().replace(/\//g, '-');
+          const n = String(item.name).trim().replace(/\s+/g, '');
+          return `${d}|${n}`;
+        };
+        // 先匯入《PT出勤薪資統計》完整每日出勤登記，再以《PT簽到表》與現有核對狀態補齊
+        const baseSources = [
+          ...(incomingStatsAtt || []),
+          ...(incomingSigninAtt || []),
+          ...(!incomingStatsAtt && Array.isArray(pt.recentAttendance) ? pt.recentAttendance.filter(a => a && a.sourceSheet === 'ptSalaryStats') : [])
+        ];
+        baseSources.forEach(item => {
+          const k = normAttKey(item);
+          if (!k) return;
+          const prev = mergeAttMap.get(k);
+          if (!prev) {
+            mergeAttMap.set(k, { ...item });
+          } else {
+            mergeAttMap.set(k, {
+              ...prev,
+              wage: item.wage || prev.wage || 0,
+              note: prev.note || item.note || '',
+              verifyStatus: (item.verifyStatus && item.verifyStatus !== '已登記') ? item.verifyStatus : (prev.verifyStatus || item.verifyStatus || '已登記')
+            });
+          }
+        });
+        pt.recentAttendance = Array.from(mergeAttMap.values())
+          .sort((a, b) => (a.date !== b.date ? (a.date < b.date ? 1 : -1) : String(a.id || '').localeCompare(String(b.id || ''))))
+          .slice(0, 300);
+        changed = true;
+      }
       if (modules.pt_signin) {
-        if (Array.isArray(modules.pt_signin.recentAttendance)) { pt.recentAttendance = modules.pt_signin.recentAttendance; changed = true; }
         if (Array.isArray(modules.pt_signin.workOrders)) { pt.workOrders = modules.pt_signin.workOrders; changed = true; }
         if (Array.isArray(modules.pt_signin.signinListLocal)) {
           pt.signinListLocal = modules.pt_signin.signinListLocal;
@@ -2325,18 +2418,32 @@
 
     const STORAGE_KEY = 'lamb_work_base_v5_state';
     const SESSION_PERSIST_KEY = 'lamb_work_base_auth_session_v1';
-    const SESSION_PERSIST_TTL_MS = 30 * 60 * 1000; // 解鎖後 30 分鐘內免重輸密碼
+    const SESSION_PERSIST_TTL_MS = 30 * 60 * 1000; // 預設角色保持登入 30 分鐘
+    const TIER2_PERSIST_TTL_MS = 30 * 60 * 1000;   // 二級安全鎖獨立有效時間：30 分鐘
     const IDLE_LIMIT_SEC = 30 * 60;
     let idleSecondsLeft = IDLE_LIMIT_SEC, idleInterval = null, pendingTier2Target = null, parsedHandoverCache = null;
+
+    function getSessionPersistTtlMsForRole(role) {
+      if (role === 'roster_wang') return 30 * 24 * 60 * 60 * 1000; // roster_wang：保持登入 30 天
+      if (role === 'admin') return 24 * 60 * 60 * 1000;           // admin：保持登入 1 天
+      return SESSION_PERSIST_TTL_MS;                               // 其他角色維持 30 分鐘
+    }
 
     function saveAuthSessionPersist(refreshTier2 = false) {
       try {
         if (!state.role) return;
         const now = Date.now();
-        const expiresAtMs = now + SESSION_PERSIST_TTL_MS;
+        const roleTtlMs = getSessionPersistTtlMsForRole(state.role);
+        let expiresAtMs = now + roleTtlMs;
+        if (state.authExpiresAt) {
+          const parsedServerExp = Date.parse(state.authExpiresAt);
+          if (!isNaN(parsedServerExp) && parsedServerExp > now) {
+            expiresAtMs = parsedServerExp;
+          }
+        }
         state.sessionPersistExpiresAt = expiresAtMs;
         if (refreshTier2 && (state.tier2Unlocked || state.secLockUnlocked)) {
-          state.tier2ExpiresAtMs = now + SESSION_PERSIST_TTL_MS;
+          state.tier2ExpiresAtMs = now + TIER2_PERSIST_TTL_MS;
         }
         const payload = {
           role: state.role,
@@ -2349,7 +2456,7 @@
           serverPermissions: state.serverPermissions || null,
           serverResignation: state.serverResignation || null,
           expiresAtMs,
-          tier2ExpiresAtMs: (state.tier2Unlocked || state.secLockUnlocked) ? (state.tier2ExpiresAtMs || expiresAtMs) : 0,
+          tier2ExpiresAtMs: (state.tier2Unlocked || state.secLockUnlocked) ? (state.tier2ExpiresAtMs || (now + TIER2_PERSIST_TTL_MS)) : 0,
           savedAt: now
         };
         localStorage.setItem(SESSION_PERSIST_KEY, JSON.stringify(payload));
@@ -3044,9 +3151,11 @@
           saveAuthSessionPersist(false);
         }
         if (state.sessionPersistExpiresAt && now >= state.sessionPersistExpiresAt) {
-          lockApp('解鎖時效（30 分鐘）已到期，請重新登入');
+          lockApp('登入憑證效期已到期，請重新登入');
           return;
         }
+        // roster_wang（30 天）與 admin（1 天）依角色憑證效期維持登入，不於 30 分鐘閒置強制登出
+        if (state.role === 'roster_wang' || state.role === 'admin') return;
         idleSecondsLeft--;
         const lbl = document.getElementById('idle-timer-label');
         if (lbl) lbl.textContent = `${String(Math.floor(idleSecondsLeft / 60)).padStart(2, '0')}:${String(idleSecondsLeft % 60).padStart(2, '0')}`;
@@ -3706,6 +3815,9 @@
         window.__resetWorkspaceScroll = true;
       }
       state.route = route; state.otherModuleName = extraName; state.editingCell = null;
+      if (route === 'daily_calendar') {
+        syncDailyCalendarToLatestIfAuto();
+      }
       if (route === 'pt_ocr') {
         loadPtParseRulesFromCloud(true);
       }
@@ -4373,7 +4485,29 @@
         </div>
       `;
     }
+    let dailyCalendarUserPickedDate = false;
+
+    function syncDailyCalendarToLatestIfAuto() {
+      if (dailyCalendarUserPickedDate) return;
+      const groups = (state.data && Array.isArray(state.data.auditGroups)) ? state.data.auditGroups : [];
+      if (!groups.length) return;
+      const latestAudit = groups
+        .map(g => g && String(g.date || '').trim())
+        .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
+        .sort()
+        .pop();
+      if (latestAudit) state.selectedCalendarDate = latestAudit;
+    }
+
+    function selectDailyCalendarDate(dateStr) {
+      if (!dateStr) return;
+      dailyCalendarUserPickedDate = true;
+      state.selectedCalendarDate = dateStr;
+      renderWorkspace();
+    }
+
     function shiftDailyCalendarMonth(delta) {
+      dailyCalendarUserPickedDate = true;
       const cur = (state.selectedCalendarDate || '2026-12-01').split('-');
       let y = parseInt(cur[0], 10) || 2026;
       let m = parseInt(cur[1], 10) || 12;
@@ -4388,6 +4522,7 @@
 
     function jumpDailyCalendarMonth(ym) {
       if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return;
+      dailyCalendarUserPickedDate = true;
       const hits = (state.data.auditGroups || []).filter(g => g.date && g.date.startsWith(ym)).map(g => g.date).sort();
       state.selectedCalendarDate = hits.length ? hits[hits.length - 1] : `${ym}-01`;
       renderWorkspace();
@@ -4431,6 +4566,7 @@
     }
 
     function renderDailyCalendarView() {
+      syncDailyCalendarToLatestIfAuto();
       const selDate = state.selectedCalendarDate || '2026-12-12';
       const dayGroups = state.data.auditGroups.filter(g => g.date === selDate);
       const pendingDayGroups = dayGroups.filter(g => g.status === '待核對');
@@ -4516,7 +4652,7 @@
                         ? 'bg-[#EEF3E8] hover:bg-[#E2EAD8] text-[#3A4A2E] border-[#CBD7BE] font-medium'
                         : 'bg-white border-transparent hover:bg-[#F6F3ED] text-[#6B665D]';
                   return `
-                    <button type="button" onclick="state.selectedCalendarDate='${c.dateStr}'; renderWorkspace();"
+                    <button type="button" onclick="selectDailyCalendarDate('${c.dateStr}')"
                       class="h-11 sm:h-12 rounded-xl border text-xs flex flex-col items-center justify-center tabular-nums transition ${cellCls}">
                       <span>${c.day}</span>
                       ${c.count ? `<span class="mt-0.5 w-1.5 h-1.5 rounded-full ${isSel ? 'bg-[#B9CFA0]' : c.hasPending ? 'bg-[#C75D5D]' : 'bg-[#6F825C]'}"></span>` : ''}
@@ -4534,7 +4670,7 @@
                   </div>
                   <div class="flex flex-wrap gap-1.5">
                     ${cells.filter(c => c && c.count).map(c => `
-                      <button type="button" onclick="state.selectedCalendarDate='${c.dateStr}'; renderWorkspace();"
+                      <button type="button" onclick="selectDailyCalendarDate('${c.dateStr}')"
                         class="px-2.5 py-1 rounded-lg border text-[11px] tabular-nums transition ${c.dateStr === selDate ? 'bg-[#2B2A27] text-white border-[#2B2A27]' : c.hasPending ? 'bg-[#FBE6E6] text-[#9E2F2F] border-[#E4B3B3] hover:bg-[#F7D7D7]' : 'bg-[#F6F3ED] text-[#3A4A2E] border-[#DDD6CB] hover:bg-[#EAE4D9]'}">
                         ${calMonth}/${c.day} · ${c.count} 筆
                       </button>
@@ -8442,21 +8578,113 @@
     const ROSTER_SEED = {};
 
 
+    function formatRosterShortRange(roster) {
+      const days = (roster && Array.isArray(roster.days)) ? roster.days : [];
+      if (!days.length) return '';
+      const p2 = n => String(n).padStart(2, '0');
+      const f = days[0];
+      const l = days[days.length - 1];
+      return `${p2(f.m)}/${p2(f.d)} - ${p2(l.m)}/${p2(l.d)}`;
+    }
+
+    function buildRosterBiweeklyMeta(days) {
+      const list = Array.isArray(days) ? days : [];
+      const p2 = n => String(n).padStart(2, '0');
+      const bi1 = list.slice(0, 14);
+      const bi2 = list.slice(14);
+      const fmtBand = (arr) => arr.length ? `${p2(arr[0].m)}/${p2(arr[0].d)} – ${p2(arr[arr.length - 1].m)}/${p2(arr[arr.length - 1].d)}` : '';
+      const extractYear = (d) => {
+        const m = String((d && d.date) || '').match(/^(\d{4})-/);
+        return m ? parseInt(m[1], 10) : new Date().getFullYear();
+      };
+      const groupHalf = (arr, isBi1) => {
+        const segs = [];
+        arr.forEach(d => {
+          const y = extractYear(d);
+          const m = Number(d.m);
+          const last = segs[segs.length - 1];
+          if (last && last.y === y && last.m === m) {
+            last.len++;
+          } else {
+            segs.push({ y, m, len: 1, isBi1 });
+          }
+        });
+        return segs;
+      };
+      const bi1Segs = groupHalf(bi1, true);
+      const bi2Segs = groupHalf(bi2, false);
+      const allSegs = [...bi1Segs, ...bi2Segs];
+      let prevYear = null;
+      let prevMonth = null;
+      const row2Segments = allSegs.map((seg, idx) => {
+        const isLastOfBi1 = seg.isBi1 && idx === bi1Segs.length - 1;
+        const isLastOverall = idx === allSegs.length - 1;
+        const sameAsPrevMonth = (prevYear === seg.y && prevMonth === seg.m);
+        const label = sameAsPrevMonth ? `${seg.m} 月` : `${seg.y} 年 ${seg.m} 月`;
+        prevYear = seg.y;
+        prevMonth = seg.m;
+        const bgCls = seg.isBi1
+          ? (idx === 0 ? 'bg-[#F6F8F3]' : 'bg-[#EEF3E8]')
+          : (sameAsPrevMonth ? 'bg-[#FAF6F0]' : 'bg-[#F5EDE1]');
+        const textCls = seg.isBi1
+          ? 'text-[#4A593F]'
+          : (sameAsPrevMonth ? 'text-[#7A664D]' : 'text-[#634B30]');
+        const borderCls = isLastOfBi1
+          ? 'border-r-[3px] border-r-[#C9D2BE]'
+          : (!isLastOverall ? 'border-r-[2px] border-r-[#B89B7A]' : '');
+        return { ...seg, label, bgCls, textCls, borderCls, sameAsPrevMonth };
+      });
+      return {
+        bi1Count: bi1.length,
+        bi2Count: bi2.length,
+        bi1Label: fmtBand(bi1),
+        bi2Label: fmtBand(bi2),
+        row2Segments
+      };
+    }
+
+    function getUpcomingRostersList() {
+      if (isDemoRole()) return [];
+      const fromTop = Array.isArray(state.data.upcomingRosters) ? state.data.upcomingRosters : [];
+      if (fromTop.length > 0) return fromTop;
+      const fromRoster = (state.data.roster && Array.isArray(state.data.roster.upcomingRosters)) ? state.data.roster.upcomingRosters : [];
+      return fromRoster;
+    }
+
+    function isViewingUpcomingRoster() {
+      const sel = String(state.activeRosterSheetName || '').trim();
+      if (!sel) return false;
+      const upcoming = getUpcomingRostersList();
+      return upcoming.some(r => r && r.sheetName === sel);
+    }
+
+    function switchActiveRosterCycle(sheetName) {
+      state.activeRosterSheetName = String(sheetName || '').trim();
+      state.rosterEditingCell = null;
+      state.rosterHelperPreview = [];
+      renderWorkspace();
+    }
+
     function ensureRosterState() {
       if (!state.data.roster || !Array.isArray(state.data.roster.staff)) {
         const seed = (ROSTER_SEED && Array.isArray(ROSTER_SEED.staff)) ? JSON.parse(JSON.stringify(ROSTER_SEED)) : { cycleTitle: '', offTarget: 10, createdDate: '', days: [], staff: [] };
         state.data.roster = seed;
-      } else {
-        // Strip legacy unrestNote if restored from older localStorage
-        state.data.roster.staff.forEach(s => {
-        if (s.unrestNote) s.unrestNote = '';
-        if (s.dept === '行政') {
-          if ((s.title || '').includes('公關')) s.dept = '公關部';
-          else if ((s.title || '').includes('總務')) s.dept = '總務部';
-          else s.dept = '管理部';
-        }
-      });
       }
+      const normalizeRosterStaff = (rObj) => {
+        if (!rObj || !Array.isArray(rObj.staff)) return;
+        rObj.staff.forEach(s => {
+          if (s.unrestNote) s.unrestNote = '';
+          if (s.dept === '行政') {
+            if ((s.title || '').includes('公關')) s.dept = '公關部';
+            else if ((s.title || '').includes('總務')) s.dept = '總務部';
+            else s.dept = '管理部';
+          }
+        });
+      };
+      normalizeRosterStaff(state.data.roster);
+      const upcoming = getUpcomingRostersList();
+      upcoming.forEach(normalizeRosterStaff);
+
       if (!state.sfLinkedStaff) state.sfLinkedStaff = '';
       if (!state.rosterDeptFilter) state.rosterDeptFilter = '全部';
       if (!state.rosterUndoStack) state.rosterUndoStack = [];
@@ -8468,6 +8696,11 @@
           sheetId: '',
           lastSyncedAt: '尚未同步'
         };
+      }
+      const selSheet = String(state.activeRosterSheetName || '').trim();
+      if (selSheet) {
+        const foundUpcoming = upcoming.find(r => r && r.sheetName === selSheet);
+        if (foundUpcoming) return foundUpcoming;
       }
       return state.data.roster;
     }
@@ -8613,8 +8846,8 @@
     function getShiftFlatCellStyle(code) {
       if (!code) return '';
       if (code === '例') return 'text-[#3F5734] font-bold shadow-[inset_0_-3px_0_#7E8A6E]';
-      if (code === '休') return 'text-[#4B443B] font-semibold shadow-[inset_0_-3px_0_#BFB4A2]';
-      if (code === '上休' || code === '下休') return 'text-[#355A7A] font-semibold shadow-[inset_0_-3px_0_#8AA7C0]';
+      if (code === '休' || code === '休+') return 'text-[#4B443B] font-semibold shadow-[inset_0_-3px_0_#BFB4A2]';
+      if (code === '上休' || code === '下休' || code === '上特' || code === '下特') return 'text-[#355A7A] font-semibold shadow-[inset_0_-3px_0_#8AA7C0]';
       if (code === '特' || code === '補') return 'text-[#5C4673] font-semibold shadow-[inset_0_-3px_0_#A693BA]';
       if (code === '事' || code === '病' || code === '喪' || code === '婚' || code === '公') return 'text-[#6B665D] font-semibold shadow-[inset_0_-3px_0_#B3ADA3]';
       return 'text-[#A63F36] font-bold shadow-[inset_0_-3px_0_#C78C84]';
@@ -9574,16 +9807,22 @@
           .roster-a4-fit tbody td span { font-size: 8px !important; padding: 1px 2.5px !important; line-height: 1.08 !important; }
         }
       </style><div class="roster-a4-fit">${sheetHtmlWithColgroup}</div>`;
-      openTabletPrintPreview(fittedHtml, customTitle || '當期班表_12月14日-1月10日.pdf', 'landscape', 'exportRosterExcel');
+      const _pRoster = ensureRosterState();
+      const _pRange = formatRosterShortRange(_pRoster).replace(/\//g, '月').replace(' - ', '日-') + '日';
+      const _pPrefix = isViewingUpcomingRoster() ? '下期預排班表' : '當期班表';
+      openTabletPrintPreview(fittedHtml, customTitle || `${_pPrefix}_${_pRange || '週期'}.pdf`, 'landscape', 'exportRosterExcel');
     }
 
     function renderRosterView() {
       const roster = ensureRosterState();
+      const activeBaseRoster = state.data.roster || roster;
+      const upcomingRosters = getUpcomingRostersList();
+      const viewingUpcoming = isViewingUpcomingRoster();
+      const biMeta = buildRosterBiweeklyMeta(roster.days);
+      const cycleRangeBadge = formatRosterShortRange(roster) || (roster.sheetName || '');
       const depts = ['全部', '管理部', '公關部', '總務部', '訂席櫃檯', '外場', '廚房'];
       if (!depts.includes(state.rosterDeptFilter)) state.rosterDeptFilter = '全部';
       const list = roster.staff.filter(s => state.rosterDeptFilter === '全部' || s.dept === state.rosterDeptFilter);
-      const decBi2Days = roster.days.filter((d, i) => i >= 14 && d.m === 12);
-      const janDays = roster.days.filter(d => d.m === 1);
       const undoCount = canUseUndo()
         ? appUndoStack.filter(u => u.module === 'roster').length
         : (state.rosterUndoStack || []).length;
@@ -9642,8 +9881,8 @@
       return `
         <div class="page-topbar gap-2">
           <div class="flex items-center gap-2 min-w-0 shrink">
-            ${renderBreadcrumb('排班管理', '當期班表')}
-            <span class="hidden xl:inline-flex px-2 py-0.5 rounded-full bg-[#EDF1E7] text-[#4A553E] text-[11px] font-medium whitespace-nowrap">12/14 - 1/10 · 休${roster.offTarget}天</span>
+            ${renderBreadcrumb('排班管理', viewingUpcoming ? '下期預排班表' : '當期班表')}
+            <span class="hidden xl:inline-flex px-2 py-0.5 rounded-full ${viewingUpcoming ? 'bg-[#F4EDE1] text-[#6B563E]' : 'bg-[#EDF1E7] text-[#4A553E]'} text-[11px] font-medium whitespace-nowrap">${cycleRangeBadge} · 休${roster.offTarget}天</span>
             ${isCounterView ? '<span class="px-2 py-0.5 rounded-full bg-[#EFECE4] text-[#57534E] text-[11px] font-medium whitespace-nowrap">唯讀檢視</span>' : ''}
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -9675,9 +9914,26 @@
         </div>
 
         <div class="roster-page-scroll flex-1 overflow-y-auto sheep-pasture-bg p-4 sm:p-5 space-y-3.5">
-          <!-- Collapsible Dept Filter + Unrest Holiday Lookup + Top-Right 操作指南 -->
+          <!-- Collapsible Dept Filter + Cycle Switcher + Unrest Holiday Lookup + Top-Right 操作指南 -->
           <div class="roster-no-print w-full max-w-[1720px] mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
+              ${upcomingRosters.length > 0 ? `
+                <div class="bg-white/95 border border-[#DDD6CB] rounded-2xl p-1 inline-flex flex-wrap items-center gap-1 shadow-xs">
+                  <button type="button" onclick="switchActiveRosterCycle('')"
+                    class="px-3 py-1.5 rounded-xl text-[12px] font-semibold transition whitespace-nowrap ${!viewingUpcoming ? 'bg-[#536045] text-white shadow-xs' : 'text-[#57534E] hover:bg-[#F5F2EB]'}">
+                    當期：${formatRosterShortRange(activeBaseRoster) || (activeBaseRoster.sheetName || '當期')}
+                  </button>
+                  ${upcomingRosters.map(ur => {
+                    const isSelU = viewingUpcoming && roster.sheetName === ur.sheetName;
+                    return `
+                      <button type="button" onclick="switchActiveRosterCycle('${String(ur.sheetName || '').replace(/'/g, "\\'")}')"
+                        class="px-3 py-1.5 rounded-xl text-[12px] font-semibold transition whitespace-nowrap ${isSelU ? 'bg-[#8C6D46] text-white shadow-xs' : 'text-[#6B563E] hover:bg-[#F7F1E7]'}">
+                        下期預排：${formatRosterShortRange(ur) || ur.sheetName}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
               <div class="bg-white/95 border border-[#E2DCD1] rounded-2xl p-1 inline-flex flex-wrap items-center gap-1 shadow-xs transition-all">
                 <button type="button" onclick="state.rosterDeptMenuOpen=!state.rosterDeptMenuOpen; renderWorkspace();"
                   class="px-3.5 py-1.5 rounded-xl text-[12.5px] font-semibold bg-[#2B2A27] text-white inline-flex items-center gap-1.5 transition">
@@ -9756,7 +10012,8 @@
           <div id="roster-print-sheet" class="w-full max-w-[1720px] mx-auto bg-white border border-[#E2DCD1] rounded-2xl shadow-xs">
             <div class="roster-print-hdr px-5 py-3 bg-[#FAF8F4] border-b border-[#EAE4DA] rounded-t-2xl flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="text-[14.5px] font-semibold tracking-wide text-[#2B2A27]">當期班表 · ${roster.cycleTitle}</span>
+                <span class="text-[14.5px] font-semibold tracking-wide text-[#2B2A27]">${viewingUpcoming ? '下期預排班表' : '當期班表'} · ${roster.cycleTitle}</span>
+                ${viewingUpcoming ? '<span class="px-2 py-0.5 rounded-full bg-[#F7F1E7] border border-[#DFC9AC] text-[11px] font-semibold text-[#7A542B]">預排編輯中</span>' : ''}
                 <span class="px-2.5 py-0.5 rounded-full bg-[#EFECE4] text-[11.5px] font-medium text-[#6B665D]">${list.length} 人</span>
               </div>
               <div class="flex items-center gap-4 text-[12px] text-[#7A746B]">
@@ -9776,31 +10033,31 @@
                   <tr class="border-b border-[#E5DFD5]">
                     <th rowspan="3" class="roster-col-title sticky left-0 z-20 bg-[#FAF8F4] py-2.5 px-2 text-center text-[12px] font-semibold text-[#767168] border-r border-[#EFECE4] min-w-[78px]">職稱</th>
                     <th rowspan="3" class="roster-col-name sticky left-[78px] z-20 bg-[#FAF8F4] py-2.5 px-2 text-center text-[12px] font-semibold text-[#57534E] border-r border-[#DCD5C9] min-w-[68px]">姓名</th>
-                    <th colspan="14" class="py-2 text-center text-[12.5px] font-semibold tracking-wider bg-[#EEF3E8] text-[#3F4E34] border-t-[3px] border-t-[#7E8A6E] border-r-[3px] border-r-[#C9D2BE]">
-                      <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#7E8A6E]"></span>第一雙週 · 12/14 – 12/27</span>
+                    <th colspan="${biMeta.bi1Count || 14}" class="py-2 text-center text-[12.5px] font-semibold tracking-wider bg-[#EEF3E8] text-[#3F4E34] border-t-[3px] border-t-[#7E8A6E] border-r-[3px] border-r-[#C9D2BE]">
+                      <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#7E8A6E]"></span>第一雙週${biMeta.bi1Label ? ' · ' + biMeta.bi1Label : ''}</span>
                     </th>
-                    <th colspan="14" class="py-2 text-center text-[12.5px] font-semibold tracking-wider bg-[#F7F1E7] text-[#6B563E] border-t-[3px] border-t-[#B89B7A]">
-                      <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#B89B7A]"></span>第二雙週 · 12/28 – 01/10</span>
-                    </th>
+                    ${biMeta.bi2Count > 0 ? `<th colspan="${biMeta.bi2Count}" class="py-2 text-center text-[12.5px] font-semibold tracking-wider bg-[#F7F1E7] text-[#6B563E] border-t-[3px] border-t-[#B89B7A]">
+                      <span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#B89B7A]"></span>第二雙週${biMeta.bi2Label ? ' · ' + biMeta.bi2Label : ''}</span>
+                    </th>` : ''}
                     ${!hideRosterStats ? `<th rowspan="3" class="roster-stat-col bg-[#FAF8F4] text-[#57534E] py-2 px-2.5 text-center text-[12.5px] font-semibold border-l border-[#DCD5C9] min-w-[60px]">排休</th>` : ""}
                   </tr>
 
-                  <!-- Row 2: Seamless Month Sub-Headers (cross-month seam at 12/31 -> 01/01 starts cleanly here with ZERO cut-off!) -->
+                  <!-- Row 2: Dynamic Seamless Month Sub-Headers -->
                   <tr class="border-b border-[#E5DFD5] text-[12px]">
-                    <th colspan="14" class="py-1.5 text-center font-semibold tracking-[0.12em] bg-[#F6F8F3] text-[#4A593F] border-r-[3px] border-r-[#C9D2BE]">2026 年 12 月</th>
-                    <th colspan="${decBi2Days.length}" class="py-1.5 text-center font-semibold tracking-[0.08em] bg-[#FAF6F0] text-[#7A664D] border-r-[2px] border-r-[#B89B7A]">12 月</th>
-                    <th colspan="${janDays.length}" class="py-1.5 text-center font-semibold tracking-[0.12em] bg-[#F5EDE1] text-[#634B30]">2027 年 1 月</th>
+                    ${biMeta.row2Segments.map(seg => `
+                      <th colspan="${seg.len}" class="py-1.5 text-center font-semibold tracking-[0.1em] ${seg.bgCls} ${seg.textCls} ${seg.borderCls}">${seg.label}</th>
+                    `).join('')}
                   </tr>
 
                   <!-- Row 3: Larger Legible Date + Weekday Headers -->
                   <tr class="border-b border-[#DCD5C9]">
                     ${roster.days.map((d, idx) => {
                       const isWknd = d.wd === '六' || d.wd === '日';
-                      const isJanFirst = d.m === 1 && d.d === 1;
-                      const bgCls = isWknd ? 'bg-[#F5D5D0]' : (idx < 14 ? 'bg-[#FCFDFB]' : (d.m === 1 ? 'bg-[#FDFAF5]' : 'bg-white'));
+                      const isMonthFirst = idx > 0 && roster.days[idx - 1].m !== d.m;
+                      const bgCls = isWknd ? 'bg-[#F5D5D0]' : (idx < 14 ? 'bg-[#FCFDFB]' : (d.m !== roster.days[0].m ? 'bg-[#FDFAF5]' : 'bg-white'));
                       return `
                         <th class="py-1.5 px-0.5 text-center min-w-[36px] ${colRightBorder(idx)} ${bgCls}">
-                          <div class="font-mono text-[14px] leading-tight ${isWknd ? 'text-[#8C2F26] font-bold' : 'text-[#2B2A27] font-bold'}">${isJanFirst ? '<span class="text-[10px] font-sans text-[#9A6E3E] block leading-none mb-0.5">1月</span>' : ''}${d.d}</div>
+                          <div class="font-mono text-[14px] leading-tight ${isWknd ? 'text-[#8C2F26] font-bold' : 'text-[#2B2A27] font-bold'}">${isMonthFirst ? `<span class="text-[10px] font-sans text-[#9A6E3E] block leading-none mb-0.5">${d.m}月</span>` : ''}${d.d}</div>
                           <div class="text-[11px] leading-tight mt-0.5 ${isWknd ? 'text-[#A03B31] font-semibold' : 'text-[#8E877D] font-medium'}">${d.wd}</div>
                         </th>
                       `;
@@ -12102,6 +12359,33 @@
       return '目前提供離線操作指引與快捷查詢；點選下方「使用說明書」或快捷按鈕即可查看常用操作步驟。';
     }
 
+    const DATA_SECURITY_DISCLAIMER_REPLY = [
+      '【小羊工作基地｜資料安全與免責說明】',
+      '1. 既有試算表輔助介面：本系統為既有 Google Sheets 之輔助操作介面，用於提升日常帳務、排班、叫貨與出勤管理效率。',
+      '2. 前端零留存機密：前端原始碼不寫死、不內嵌、亦不留存任何員工個資、薪資明細或營運數據。',
+      '3. 權限驗證即時同步：所有資料須經後端角色驗證通過後，始依對應權限範圍即時同步讀取。',
+      '4. 資料正本完整保留：所有資料正本皆完整保存於原有雲端試算表內，停用或移除本介面完全不影響原始檔案與既有公式。'
+    ].join('\n');
+
+    function openDataSecurityModal() {
+      const m = document.getElementById('data-security-modal');
+      if (!m) return;
+      m.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeDataSecurityModal() {
+      const m = document.getElementById('data-security-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const m = document.getElementById('data-security-modal');
+        if (m && !m.classList.contains('hidden')) closeDataSecurityModal();
+      }
+    });
+
     function sendAiQuickPrompt(q) {
       sendAiChatMessage({ quickLocal: true, forcedText: q });
     }
@@ -12124,6 +12408,12 @@
         autoResizeAiTextarea(inp);
       }
       if (pendingImg) clearAiPendingImage();
+
+      // 本地秒回「資料安全與免責說明」（零等待、不呼叫 Gemini API、不消耗額度）
+      if (!pendingImg && /(免責說明|免責聲明|免責|資料安全|個資安全|資料正本|隱私安全)/i.test(q)) {
+        appendAiMsg('ai', DATA_SECURITY_DISCLAIMER_REPLY, { copyable: true, footerHint: '本機即時回覆（免消耗 AI 額度）' });
+        return;
+      }
 
       // 作品集展示模式（?mode=demo）：不呼叫真實 Gemini API，於 450~550ms 模擬思考後回傳結構化去識別化回覆
       if (IS_PORTFOLIO_DEMO) {
@@ -13158,33 +13448,37 @@
       tCell.alignment = { vertical: 'middle', horizontal: 'center' };
       ws.getRow(1).height = 28;
 
-      // Row 2: Biweekly Bands
+      // Row 2: Dynamic Biweekly Bands
+      const exBiMeta = buildRosterBiweeklyMeta(roster.days);
+      const bi1EndCol = 3 + (exBiMeta.bi1Count || 14);
+      const bi2StartCol = bi1EndCol + 1;
+      const bi2EndCol = 3 + roster.days.length;
       ws.getCell(2, 1).value = '部門';
       ws.getCell(2, 2).value = '職稱';
       ws.getCell(2, 3).value = '姓名';
       ws.mergeCells(2, 1, 4, 1);
       ws.mergeCells(2, 2, 4, 2);
       ws.mergeCells(2, 3, 4, 3);
-      ws.mergeCells(2, 4, 2, 17);
-      ws.getCell(2, 4).value = '第一雙週 · 12/14 – 12/27';
-      ws.mergeCells(2, 18, 2, 31);
-      ws.getCell(2, 18).value = '第二雙週 · 12/28 – 01/10';
+      if (exBiMeta.bi1Count > 0) {
+        ws.mergeCells(2, 4, 2, bi1EndCol);
+        ws.getCell(2, 4).value = `第一雙週${exBiMeta.bi1Label ? ' · ' + exBiMeta.bi1Label : ''}`;
+      }
+      if (exBiMeta.bi2Count > 0) {
+        ws.mergeCells(2, bi2StartCol, 2, bi2EndCol);
+        ws.getCell(2, bi2StartCol).value = `第二雙週${exBiMeta.bi2Label ? ' · ' + exBiMeta.bi2Label : ''}`;
+      }
       ws.getCell(2, totalCols).value = '排休';
       ws.mergeCells(2, totalCols, 4, totalCols);
       ws.getRow(2).height = 22;
 
-      // Row 3: Seamless Month Sub-Headers
-      ws.mergeCells(3, 4, 3, 17);
-      ws.getCell(3, 4).value = '2026 年 12 月';
-      const decBi2Len = roster.days.filter((d, i) => i >= 14 && d.m === 12).length;
-      if (decBi2Len > 0) {
-        ws.mergeCells(3, 18, 3, 17 + decBi2Len);
-        ws.getCell(3, 18).value = '12 月';
-      }
-      if (18 + decBi2Len <= 31) {
-        ws.mergeCells(3, 18 + decBi2Len, 3, 31);
-        ws.getCell(3, 18 + decBi2Len).value = '2027 年 1 月';
-      }
+      // Row 3: Dynamic Seamless Month Sub-Headers
+      let segColCursor = 4;
+      exBiMeta.row2Segments.forEach(seg => {
+        const endC = segColCursor + seg.len - 1;
+        if (endC > segColCursor) ws.mergeCells(3, segColCursor, 3, endC);
+        ws.getCell(3, segColCursor).value = seg.label;
+        segColCursor = endC + 1;
+      });
       ws.getRow(3).height = 20;
 
       // Row 4: Date + Weekday
@@ -17917,7 +18211,267 @@
     const REAL_ANALYTICS_2026 = {};
 
 
-    function getAnalyticsData() {
+    function fuseClientAnalyticsWithThreeSheets(cloud, targetYear) {
+      const yrStr = String(targetYear || '2026');
+      const xiYan = (state.data && Array.isArray(state.data.xiYan)) ? state.data.xiYan : [];
+      const gongShang = (state.data && Array.isArray(state.data.gongShang)) ? state.data.gongShang : [];
+      const xiaoE = (state.data && Array.isArray(state.data.xiaoE)) ? state.data.xiaoE : [];
+      const hasLocalOrders = (xiYan.length + gongShang.length + xiaoE.length) > 0;
+
+      // 若後端已完成融合且前端無本地接單三表（例如無權限拉取三表的角色），直接使用後端各年度結果
+      if (!hasLocalOrders) {
+        if (cloud && cloud.byYear && cloud.byYear[yrStr]) return cloud.byYear[yrStr];
+        return yrStr === '2026' ? cloud : null;
+      }
+
+      const baseline = (cloud && cloud.baseline) ? cloud.baseline : ((cloud && !cloud.liveFused) ? cloud : null);
+      let cutoffYear = 2026;
+      let cutoffMonth = 10;
+      if (cloud && cloud.baselineCutoffYm && /^(20\d{2})-(\d{2})$/.test(cloud.baselineCutoffYm)) {
+        cutoffYear = parseInt(cloud.baselineCutoffYm.slice(0, 4), 10);
+        cutoffMonth = parseInt(cloud.baselineCutoffYm.slice(5, 7), 10);
+      } else if (baseline) {
+        if (baseline.asOf && /^(20\d{2})-(\d{2})/.test(baseline.asOf)) {
+          cutoffYear = parseInt(baseline.asOf.slice(0, 4), 10);
+          cutoffMonth = parseInt(baseline.asOf.slice(5, 7), 10);
+        }
+        if (Array.isArray(baseline.monthly)) {
+          let maxMo = 0;
+          baseline.monthly.forEach(m => {
+            if (m && Number(m.totalRev) > 0) {
+              const mn = parseInt(String(m.month || '').replace(/\D/g, ''), 10);
+              if (mn > maxMo) maxMo = mn;
+            }
+          });
+          if (maxMo > 0) cutoffMonth = maxMo;
+        }
+      }
+      const cutoffYearStr = String(cutoffYear);
+      const cutoffYm = `${cutoffYear}-${String(cutoffMonth).padStart(2, '0')}`;
+
+      const b = {
+        asOf: '',
+        totalRev: 0,
+        totalTables: 0,
+        totalEvents: 0,
+        wedding: { events: 0, tables: 0, rev: 0 },
+        corp: { events: 0, tables: 0, rev: 0 },
+        monthlyMap: {},
+        subcatMap: {},
+        salesMap: {}
+      };
+
+      const useBaseline = (yrStr === cutoffYearStr && baseline);
+      if (useBaseline) {
+        b.asOf = String(baseline.asOf || '').trim();
+        b.totalRev = Number(baseline.totalRev) || 0;
+        b.totalTables = Number(baseline.totalTables) || 0;
+        b.totalEvents = Number(baseline.totalEvents) || 0;
+        if (baseline.wedding) {
+          b.wedding.events = Number(baseline.wedding.events) || 0;
+          b.wedding.tables = Number(baseline.wedding.tables) || 0;
+          b.wedding.rev = Number(baseline.wedding.rev) || 0;
+        }
+        if (baseline.corp) {
+          b.corp.events = Number(baseline.corp.events) || 0;
+          b.corp.tables = Number(baseline.corp.tables) || 0;
+          b.corp.rev = Number(baseline.corp.rev) || 0;
+        }
+        (baseline.monthly || []).forEach(m => {
+          if (!m || !m.month) return;
+          b.monthlyMap[m.month] = {
+            wRev: Number(m.wRev) || 0, cRev: Number(m.cRev) || 0, totalRev: Number(m.totalRev) || 0,
+            wTables: Number(m.wTables) || 0, cTables: Number(m.cTables) || 0, totalTables: Number(m.totalTables) || 0
+          };
+        });
+        (baseline.subcats || []).forEach(s => {
+          if (!s || !s.sub) return;
+          b.subcatMap[`${s.main || '工商'}|${s.sub}`] = {
+            main: s.main || '工商', sub: s.sub,
+            events: Number(s.events) || 0, tables: Number(s.tables) || 0, rev: Number(s.rev) || 0
+          };
+        });
+        (baseline.sales || []).forEach(sp => {
+          if (!sp || !sp.code) return;
+          b.salesMap[sp.code] = {
+            code: sp.code, name: sp.name || sp.code, resigned: !!sp.resigned,
+            wTables: Number(sp.wTables) || 0, wRev: Number(sp.wRev) || 0,
+            cTables: Number(sp.cTables) || 0, cRev: Number(sp.cRev) || 0,
+            totalTables: Number(sp.totalTables) || 0, totalRev: Number(sp.totalRev) || 0
+          };
+        });
+      }
+
+      const salesNameToEntry = {};
+      Object.values(b.salesMap).forEach(sp => {
+        if (sp.name) salesNameToEntry[sp.name] = sp;
+        if (sp.code) salesNameToEntry[sp.code.toLowerCase()] = sp;
+      });
+      // 若為 2027 等新年度，也借用 baseline 業務在離職與代號對照
+      if (!useBaseline && baseline && Array.isArray(baseline.sales)) {
+        baseline.sales.forEach(sp => {
+          if (sp && sp.name) salesNameToEntry[sp.name] = { code: sp.code, name: sp.name, resigned: !!sp.resigned };
+          if (sp && sp.code) salesNameToEntry[sp.code.toLowerCase()] = { code: sp.code, name: sp.name || sp.code, resigned: !!sp.resigned };
+        });
+      }
+
+      let existingWeddingSub = '喜宴';
+      if (baseline && Array.isArray(baseline.subcats)) {
+        const hitW = baseline.subcats.find(s => s && s.main === '喜宴' && (s.sub === '喜宴' || s.sub === '結婚喜宴'));
+        if (hitW) existingWeddingSub = hitW.sub;
+      }
+
+      const inferSub = (mainCat, rec, srcKey) => {
+        const text = `${rec.name || ''} ${rec.note || ''}`;
+        if (mainCat === '喜宴') {
+          if (/歸寧/.test(text)) return '歸寧';
+          if (/文定|訂婚/.test(text)) return '文定';
+          if (/補請/.test(text)) return '補請';
+          return existingWeddingSub;
+        }
+        if (/尾牙/.test(text)) return '尾牙';
+        if (/春酒/.test(text)) return '春酒';
+        if (/壽宴|大壽|壽星|祝壽/.test(text)) return '壽宴';
+        if (/滿月|彌月|週歲|周歲|抓周|百日/.test(text)) return '滿月/週歲';
+        if (/謝師宴/.test(text)) return '謝師宴';
+        if (/扶輪|獅子|同濟|青商|社團|協會|公會|工會/.test(text)) return '社團餐敘';
+        if (/外帶|年菜/.test(text)) return '外帶';
+        if (/會議|研討|發表|說明會|教育訓練|企業|公司/.test(text)) return '工商餐敘';
+        return srcKey === 'xiaoE' ? '桌席' : '一般餐敘';
+      };
+
+      const sources = [
+        { key: 'xiYan', mainCat: '喜宴', list: xiYan },
+        { key: 'gongShang', mainCat: '工商', list: gongShang },
+        { key: 'xiaoE', mainCat: '工商', list: xiaoE }
+      ];
+
+      sources.forEach(src => {
+        src.list.forEach(rec => {
+          if (!rec || rec.isSplit) return;
+          const evDate = String(rec.eventDate || '').trim();
+          if (!/^20\d{2}-\d{2}-\d{2}$/.test(evDate)) return;
+          if (evDate.slice(0, 4) !== yrStr) return;
+          const ym = evDate.slice(0, 7);
+          if (useBaseline && ym <= cutoffYm) return;
+          const joined = [rec.name, rec.note, rec.settled, rec.depType, rec.balType].join(' ');
+          if (/取消|退訂|作廢|無效|改期|延期|移轉|刷退|暫停/.test(joined)) return;
+
+          const tables = Number(rec.tables) || 0;
+          const price = Number(rec.price) || 0;
+          const rev = (rec.totalOverride !== '' && rec.totalOverride !== null && rec.totalOverride !== undefined)
+            ? Math.round(Number(rec.totalOverride) || 0)
+            : Math.round(tables * price);
+          if (rev <= 0) return;
+
+          if (!b.asOf || evDate > b.asOf) b.asOf = evDate;
+          b.totalEvents += 1;
+          b.totalTables += tables;
+          b.totalRev += rev;
+
+          const isW = src.mainCat === '喜宴';
+          if (isW) {
+            b.wedding.events += 1; b.wedding.tables += tables; b.wedding.rev += rev;
+          } else {
+            b.corp.events += 1; b.corp.tables += tables; b.corp.rev += rev;
+          }
+
+          const moNum = parseInt(evDate.slice(5, 7), 10);
+          const mKey = `${moNum}月`;
+          if (!b.monthlyMap[mKey]) b.monthlyMap[mKey] = { wRev: 0, cRev: 0, totalRev: 0, wTables: 0, cTables: 0, totalTables: 0 };
+          b.monthlyMap[mKey].totalRev += rev;
+          b.monthlyMap[mKey].totalTables += tables;
+          if (isW) { b.monthlyMap[mKey].wRev += rev; b.monthlyMap[mKey].wTables += tables; }
+          else { b.monthlyMap[mKey].cRev += rev; b.monthlyMap[mKey].cTables += tables; }
+
+          const subName = inferSub(src.mainCat, rec, src.key);
+          const subKey = `${src.mainCat}|${subName}`;
+          if (!b.subcatMap[subKey]) b.subcatMap[subKey] = { main: src.mainCat, sub: subName, events: 0, tables: 0, rev: 0 };
+          b.subcatMap[subKey].events += 1;
+          b.subcatMap[subKey].tables += tables;
+          b.subcatMap[subKey].rev += rev;
+
+          const rawSales = String(rec.sales || '').trim();
+          if (rawSales) {
+            const matched = salesNameToEntry[rawSales] || salesNameToEntry[rawSales.toLowerCase()];
+            const sCode = (matched && matched.code) ? matched.code : rawSales;
+            const sName = (matched && matched.name) ? matched.name : rawSales;
+            const sResigned = !!(matched && matched.resigned);
+            if (!b.salesMap[sCode]) {
+              b.salesMap[sCode] = { code: sCode, name: sName, resigned: sResigned, wTables: 0, wRev: 0, cTables: 0, cRev: 0, totalTables: 0, totalRev: 0 };
+            }
+            b.salesMap[sCode].totalTables += tables;
+            b.salesMap[sCode].totalRev += rev;
+            if (isW) { b.salesMap[sCode].wTables += tables; b.salesMap[sCode].wRev += rev; }
+            else { b.salesMap[sCode].cTables += tables; b.salesMap[sCode].cRev += rev; }
+          }
+        });
+      });
+
+      const r1 = v => Math.round(v * 10) / 10;
+      const totalRev = Math.round(b.totalRev);
+      const totalTables = r1(b.totalTables);
+      const monthly = [];
+      for (let m = 1; m <= 12; m++) {
+        const mk = `${m}月`;
+        const mo = b.monthlyMap[mk];
+        if (!mo) continue;
+        const mTot = Math.round(mo.totalRev);
+        monthly.push({
+          month: mk,
+          wRev: Math.round(mo.wRev),
+          cRev: Math.round(mo.cRev),
+          totalRev: mTot,
+          share: totalRev > 0 ? r1(mTot * 100 / totalRev) : 0,
+          wTables: r1(mo.wTables),
+          cTables: r1(mo.cTables),
+          totalTables: r1(mo.totalTables)
+        });
+      }
+      const subcats = Object.values(b.subcatMap)
+        .filter(s => s.rev > 0 || s.events > 0)
+        .map(s => ({
+          main: s.main, sub: s.sub, events: s.events, tables: r1(s.tables), rev: Math.round(s.rev),
+          avgPrice: s.tables > 0 ? Math.round(s.rev / s.tables) : 0,
+          share: totalRev > 0 ? r1(s.rev * 100 / totalRev) : 0
+        }))
+        .sort((a, c) => c.rev - a.rev);
+      const sales = Object.values(b.salesMap)
+        .filter(s => s.totalRev > 0 || s.totalTables > 0)
+        .map(s => ({
+          code: s.code, name: s.name, resigned: !!s.resigned,
+          wTables: r1(s.wTables), wRev: Math.round(s.wRev),
+          cTables: r1(s.cTables), cRev: Math.round(s.cRev),
+          totalTables: r1(s.totalTables), totalRev: Math.round(s.totalRev),
+          share: totalRev > 0 ? r1(s.totalRev * 100 / totalRev) : 0,
+          avgPrice: s.totalTables > 0 ? Math.round(s.totalRev / s.totalTables) : 0
+        }))
+        .sort((a, c) => c.totalRev - a.totalRev);
+
+      return {
+        asOf: b.asOf,
+        totalRev,
+        totalTables,
+        totalEvents: b.totalEvents,
+        avgPrice: totalTables > 0 ? Math.round(totalRev / totalTables) : 0,
+        wedding: {
+          events: b.wedding.events, tables: r1(b.wedding.tables), rev: Math.round(b.wedding.rev),
+          avgPrice: b.wedding.tables > 0 ? Math.round(b.wedding.rev / b.wedding.tables) : 0,
+          share: totalRev > 0 ? r1(b.wedding.rev * 100 / totalRev) : 0
+        },
+        corp: {
+          events: b.corp.events, tables: r1(b.corp.tables), rev: Math.round(b.corp.rev),
+          avgPrice: b.corp.tables > 0 ? Math.round(b.corp.rev / b.corp.tables) : 0,
+          share: totalRev > 0 ? r1(b.corp.rev * 100 / totalRev) : 0
+        },
+        subcats,
+        monthly,
+        sales
+      };
+    }
+
+    function getAnalyticsData(yearOverride) {
+      const targetYear = String(yearOverride || state.analyticsYear || '2026');
       const emptyBase = {
         asOf: '',
         totalRev: 0,
@@ -17930,7 +18484,7 @@
         monthly: [],
         sales: []
       };
-      const seed = (REAL_ANALYTICS_2026 && typeof REAL_ANALYTICS_2026 === 'object' && Object.keys(REAL_ANALYTICS_2026).length > 0)
+      const seed = (REAL_ANALYTICS_2026 && typeof REAL_ANALYTICS_2026 === 'object' && Object.keys(REAL_ANALYTICS_2026).length > 0 && targetYear === '2026')
         ? {
             ...emptyBase,
             ...REAL_ANALYTICS_2026,
@@ -17944,7 +18498,13 @@
       const cloud = (!isDemoRole() && state.data && state.data.analytics && typeof state.data.analytics === 'object')
         ? state.data.analytics
         : null;
-      if (cloud && ((Array.isArray(cloud.monthly) && cloud.monthly.length > 0) || (Array.isArray(cloud.subcats) && cloud.subcats.length > 0) || (Array.isArray(cloud.sales) && cloud.sales.length > 0))) {
+      if (!isDemoRole()) {
+        const fused = fuseClientAnalyticsWithThreeSheets(cloud, targetYear);
+        if (fused && (fused.totalRev > 0 || (Array.isArray(fused.monthly) && fused.monthly.length > 0) || targetYear !== '2026')) {
+          return { ...emptyBase, ...fused };
+        }
+      }
+      if (cloud && targetYear === '2026' && ((Array.isArray(cloud.monthly) && cloud.monthly.length > 0) || (Array.isArray(cloud.subcats) && cloud.subcats.length > 0) || (Array.isArray(cloud.sales) && cloud.sales.length > 0))) {
         return {
           ...seed,
           ...cloud,
@@ -17960,7 +18520,8 @@
 
     function renderAnalyticsView() {
       const isDemo = isDemoRole();
-      const d = getAnalyticsData();
+      const selYear = String(state.analyticsYear || '2026');
+      const d = getAnalyticsData(selYear);
       const tab = state.analyticsTab || 'overview';
       const activeMonths = (d.monthly || []).filter(m => m.totalRev > 0);
       const maxMRev = Math.max(...activeMonths.map(m => m.totalRev), 1);
@@ -17968,7 +18529,8 @@
       const maxSalesRev = Math.max(...(d.sales || []).map(s => s.totalRev), 1);
       const topSales = (d.sales && d.sales[0]) || { name: '—', share: 0, totalRev: 0, totalTables: 0 };
       const asOfLabel = (() => {
-        const raw = String(d.asOf || '2026-10-28');
+        const raw = String(d.asOf || '');
+        if (!raw) return '尚無資料';
         const m = raw.match(/^\d{4}-(\d{1,2})-(\d{1,2})/);
         return m ? `${Number(m[1])}/${Number(m[2])}` : raw;
       })();
@@ -18020,7 +18582,7 @@
               if (sel.type === 'month') {
                 const m = d.monthly.find(x => x.month === sel.key);
                 if (m) {
-                  title = `2026年 ${m.month} 營運明細洞察`;
+                  title = `${selYear}年 ${m.month} 營運明細洞察`;
                   metrics = [
                     ['當月總營收', '$' + m.totalRev.toLocaleString()],
                     ['當月總桌數', m.totalTables + ' 桌 · 佔全年 ' + m.share + '%'],
@@ -18120,19 +18682,20 @@
 
           ${tab === 'overview' ? `
             <div class="w-full max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-4">
-              <!-- Stacked Monthly Revenue Bar Chart (1月-10月) -->
+              <!-- Stacked Monthly Revenue Bar Chart -->
               <div class="lg:col-span-2 bg-white border border-[#E2DCD1] rounded-2xl p-5 shadow-xs space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 class="text-sm font-bold text-[#2B2A27]">2026 各月份喜宴與工商營收走勢（百萬元）</h3>
-                    <p class="text-[11px] text-[#847D73] mt-0.5">1 - 2月尾牙春酒旺季衝高，10 月進入秋季婚宴高峰</p>
+                    <h3 class="text-sm font-bold text-[#2B2A27]">${selYear} 各月份喜宴與工商營收走勢（百萬元）</h3>
+                    <p class="text-[11px] text-[#847D73] mt-0.5">即時融合歷史基準與接單三表有效訂單（排除取消與退訂場次）</p>
                   </div>
                   <div class="flex items-center gap-3 text-[11px] font-medium">
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#C78C84]"></span>喜宴營收</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#6C7B5B]"></span>工商營收</span>
                   </div>
                 </div>
-                <div class="grid grid-cols-10 gap-2 items-end h-56 pt-4 pb-1 px-1 border-b border-[#EFECE4]">
+                ${activeMonths.length > 0 ? `
+                <div class="grid gap-2 items-end h-56 pt-4 pb-1 px-1 border-b border-[#EFECE4]" style="grid-template-columns: repeat(${activeMonths.length}, minmax(0, 1fr));">
                   ${activeMonths.map(m => {
                     const totH = Math.max(8, Math.round((m.totalRev / maxMRev) * 175));
                     const wH = Math.round((m.wRev / Math.max(m.totalRev, 1)) * totH);
@@ -18149,6 +18712,7 @@
                       </div>`;
                   }).join('')}
                 </div>
+                ` : `<div class="h-56 flex items-center justify-center text-xs text-[#847D73] border-b border-[#EFECE4]">${selYear} 年度尚無有效成交紀錄</div>`}
               </div>
 
               <!-- Wedding vs Corp Donut Chart -->
@@ -18229,8 +18793,8 @@
           ` : tab === 'monthly' ? `
             <div class="w-full max-w-[1680px] mx-auto bg-white border border-[#E2DCD1] rounded-2xl overflow-hidden shadow-xs">
               <div class="px-5 py-3.5 bg-[#FAF8F4] border-b border-[#EAE4DA] flex items-center justify-between">
-                <span class="text-sm font-bold text-[#2B2A27]">2026 年度各月份營收走勢與桌數分析</span>
-                <span class="text-xs text-[#767168]">資料統計截至 2026-10-28</span>
+                <span class="text-sm font-bold text-[#2B2A27]">${selYear} 年度各月份營收走勢與桌數分析</span>
+                <span class="text-xs text-[#767168]">資料統計截至 ${d.asOf || asOfLabel}</span>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-xs border-collapse">
@@ -18362,15 +18926,6 @@
             if (splitIdx > 0 && idx === splitIdx - 1) return 'border-r-[2px] border-r-[#B89B7A]';
             return 'border-r border-r-[#EFEBE3]';
           };
-          const codeBadge = (c) => {
-            if (!c) return '';
-            if (c === '例') return '<span class="roster-shift-badge inline-block whitespace-nowrap px-1 py-0.5 rounded bg-[#EDF1E7] text-[#3F5734] font-bold text-[11px]">例</span>';
-            if (c === '休' || c === '休+') return `<span class="roster-shift-badge inline-block whitespace-nowrap px-1 py-0.5 rounded bg-[#F5F2EB] text-[#4B443B] font-semibold text-[11px]">${c}</span>`;
-            if (c === '特') return '<span class="roster-shift-badge inline-block whitespace-nowrap px-1 py-0.5 rounded bg-[#FAF3E8] text-[#7A542B] font-bold text-[11px]">特</span>';
-            if (c === '補') return '<span class="roster-shift-badge inline-block whitespace-nowrap px-1 py-0.5 rounded bg-[#EEF5F8] text-[#436477] font-semibold text-[11px]">補</span>';
-            if (c === '上休' || c === '下休') return `<span class="roster-shift-badge inline-block whitespace-nowrap px-1 py-0.5 rounded bg-[#F5EFF7] text-[#7C5A86] font-semibold text-[10.5px]">${c}</span>`;
-            return `<span class="roster-shift-badge inline-block whitespace-nowrap px-1 py-0.5 rounded bg-[#FDF0EE] text-[#A63F36] font-bold text-[11px]">${c}</span>`;
-          };
           const histDailyTotals = arch.days.map((_, dIdx) => {
             let sum = 0;
             (arch.staff || []).forEach(emp => {
@@ -18428,12 +18983,15 @@
                     </thead>
                     <tbody class="divide-y divide-[#EFECE4]">
                       ${arch.staff.map(emp => `
-                        <tr class="hover:bg-[#FCFBF8]">
-                          <td class="roster-col-title sticky left-0 z-10 bg-white py-1.5 px-2 text-center text-[11.5px] text-[#767168] border-r border-[#EFECE4] whitespace-nowrap">${emp.title}</td>
-                          <td class="roster-col-name sticky left-[74px] z-10 bg-white py-1.5 px-2 text-center text-[12.5px] font-semibold text-[#2B2A27] border-r border-[#DCD5C9] whitespace-nowrap">${dispName(emp.name)}</td>
+                        <tr class="h-[40px] border-b border-[#F1EDE5] hover:bg-[#FAF8F4]/70 transition-colors">
+                          <td class="roster-col-title sticky left-0 z-10 bg-white px-2 text-center text-[12px] text-[#767168] border-r border-[#F1EDE5] whitespace-nowrap">${emp.title}</td>
+                          <td class="roster-col-name sticky left-[74px] z-10 bg-white px-2 text-center text-[13.5px] font-semibold text-[#2B2A27] border-r border-[#DCD5C9] whitespace-nowrap">${dispName(emp.name)}</td>
                           ${emp.shifts.map((c, idx) => {
+                            const code = String(c || '').trim();
                             const isWknd = arch.days[idx] && (arch.days[idx].w === '六' || arch.days[idx].w === '日');
-                            return `<td class="roster-shift-cell py-1 px-0.5 text-center whitespace-nowrap ${isWknd ? 'bg-[#FBECEB]' : 'bg-white'} ${colBorder(idx)}">${codeBadge(c)}</td>`;
+                            const baseBg = isWknd ? 'bg-[#FBECEB]' : 'bg-white';
+                            const cellCls = code ? `${baseBg} ${getShiftFlatCellStyle(code)}` : baseBg;
+                            return `<td class="roster-shift-cell h-[40px] px-1 text-center text-[14px] whitespace-nowrap select-none ${colBorder(idx)} ${cellCls}">${code}</td>`;
                           }).join('')}
                           ${!hideRosterStats ? `<td class="roster-stat-col bg-white py-1.5 px-2 text-center font-mono text-[12px] font-bold text-[#4A553E] border-l border-[#DCD5C9]">${emp.offCnt ?? ''}</td>` : ''}
                         </tr>
